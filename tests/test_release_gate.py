@@ -22,6 +22,8 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -39,7 +41,17 @@ from omega_kws.frontends import Stage1MelState, extract_campplus_fbank, extract_
 
 _TEXT_EXTS = {".py", ".json", ".md", ".txt", ".toml", ".yaml", ".yml"}
 _TEXT_NAMES = {"LICENSE", ".gitignore"}
-_SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "dist", "build"}
+_SKIP_DIRS = {
+    ".git",
+    "__pycache__",
+    ".venv",
+    ".pytest_cache",
+    "dist",
+    "build",
+    "profiles",
+    "logs",
+    "cache",
+}
 _FORBIDDEN_IMPORTS = {"torch", "torchaudio", "librosa", "datasets"}
 _AUDIO_EXTS = {".wav", ".flac", ".mp3"}
 _WIN_DRIVE_RE = re.compile(r"[A-Za-z]:\\|[A-Za-z]:/(?:Users|AI|SHARE)", flags=re.IGNORECASE)
@@ -84,7 +96,31 @@ def gate_1_leak_audit() -> None:
     assert not audio_or_profile_hits, f"Audio/profile artifacts found in repo: {audio_or_profile_hits}"
     assert not drive_path_hits, f"Hardcoded Windows drive paths found: {drive_path_hits}"
     assert not secret_hits, f"Private key/token patterns found: {secret_hits}"
-    print(f"[Gate 1 PASS] Public-repo hygiene audit: 0 issues across {len(files)} files ({scanned_text} text files)")
+
+    git_bin = shutil.which("git")
+    git_tracked_checked = False
+    if git_bin and (REPO_ROOT / ".git").exists():
+        proc = subprocess.run(
+            [git_bin, "-C", str(REPO_ROOT), "ls-files"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        if proc.returncode == 0:
+            git_tracked_checked = True
+            tracked_hits: list[str] = []
+            for raw_line in proc.stdout.splitlines():
+                rel_git = raw_line.strip().replace("\\", "/")
+                if not rel_git:
+                    continue
+                parts = rel_git.split("/")
+                if Path(rel_git).suffix.lower() in _AUDIO_EXTS or "profiles" in parts:
+                    tracked_hits.append(rel_git)
+            assert not tracked_hits, f"Tracked audio/profile files in Git: {tracked_hits}"
+
+    git_note = ", git ls-files clean" if git_tracked_checked else ""
+    print(f"[Gate 1 PASS] Public-repo hygiene audit: 0 issues across {len(files)} files ({scanned_text} text files{git_note})")
 
 
 def gate_2_ast_and_ascii_audit() -> None:
