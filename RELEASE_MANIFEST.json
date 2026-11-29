@@ -1,0 +1,32 @@
+{
+  "package": "omega-kws",
+  "version": "2.6.0",
+  "schema_version": "2.6",
+  "architecture": "Fin1_MC_TopK200",
+  "files": {
+    "models/campplus_cn_common_fp32.onnx": {
+      "size_bytes": 28283309,
+      "sha256": "25dfdbccca9581bf8b9432b2513cf724c902404573c36f1bcfbfad8c8ad5dc28"
+    },
+    "models/mc_cohort_2320_fp16.npz": {
+      "size_bytes": 2082892,
+      "sha256": "342dfc9ded27d96d2f3fba6905c4719f7195296b903b0ac0698d199b4d39adfd"
+    },
+    "models/omega_kws_stage1.onnx": {
+      "size_bytes": 345636,
+      "sha256": "a0a8aeb9bdf59c016f1534b3918d74c90e031e104ab2edcfa500b769e948ab78"
+    },
+    "models/runtime_config.json": {
+      "size_bytes": 1689,
+      "sha256": "0e94050acc15c00a439d1bcd5cbaa67dc44c4c89df6a0c90a6edf73b1ead3319"
+    },
+    "models/stage1_mel_config.npz": {
+      "size_bytes": 45976,
+      "sha256": "b971377ff0866fa3e4081549d129adb60f942ea496efb11667c552ad4733413a"
+    },
+    "models/voxceleb_resnet34_LM.onnx": {
+      "size_bytes": 26530309,
+      "sha256": "7bb2f06e9df17cdf1ef14ee8a15ab08ed28e8d0ef5054ee135741560df2ec068"
+    }
+  }
+}

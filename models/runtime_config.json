@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.6",
+  "architecture": "Fin1_MC_TopK200",
+  "default_profile": "balanced",
+  "paths": {
+    "s1_onnx": "models/omega_kws_stage1.onnx",
+    "s1_mel_config": "models/stage1_mel_config.npz",
+    "camp_onnx": "models/campplus_cn_common_fp32.onnx",
+    "res34_onnx": "models/voxceleb_resnet34_LM.onnx",
+    "mc_cohort_npz": "models/mc_cohort_2320_fp16.npz",
+    "profiles_dir": "profiles"
+  },
+  "profiles": {
+    "balanced": {
+      "s1_thr": 0.75,
+      "s1_persistence": 2,
+      "s2_thr": 3.4,
+      "accept_cooldown_hops": 19,
+      "reject_cooldown_hops": 10,
+      "cascade_t_lo": 1.7,
+      "cascade_t_hi": 7.65
+    },
+    "strict": {
+      "s1_thr": 0.75,
+      "s1_persistence": 2,
+      "s2_thr": 3.9,
+      "accept_cooldown_hops": 19,
+      "reject_cooldown_hops": 10,
+      "cascade_t_lo": 1.7,
+      "cascade_t_hi": 8.35
+    }
+  },
+  "audio_sv": {
+    "sr": 16000,
+    "hop_samples": 1280,
+    "s1_window_samples": 24352,
+    "camp_window_samples": 12800,
+    "res34_window_samples": 16240,
+    "s2_warmup_samples": 16240,
+    "rms_norm": true,
+    "target_dbfs": -20.0,
+    "max_gain_db": 30.0,
+    "res34_window_type": "hamming",
+    "res34_scale": 32768.0,
+    "asnorm_top_k": 200,
+    "alpha_camp": 0.6,
+    "alpha_res34": 0.4,
+    "cascade_enabled": true,
+    "s1_threads": 1,
+    "intra_op_num_threads": "auto",
+    "inter_op_num_threads": 1
+  },
+  "cohort_metadata": {
+    "n_speakers": 580,
+    "n_views": 4,
+    "n_vectors": 2320,
+    "dtype": "float16",
+    "camp_w0800_sha256": "0aaa457f29ec121eae126a69d0d40f420b87d86e15672e7afe8cbd3242b283d2",
+    "res34_w1015_sha256": "d5334b510121273c9357fb93bc8ab382e5875660c70ee04f72ee6f9b018fdcc6"
+  }
+}
