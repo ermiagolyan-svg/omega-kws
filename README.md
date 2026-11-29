@@ -1,3 +1,5 @@
+**English** | [فارسی](README.fa.md)
+
 # Omega-KWS (v2.6)
 
 Zero-PyTorch, 100% CPU (`0 MB VRAM`) streaming wake-word detection (`"Omega"`) and dual-model speaker verification runtime with a pure-NumPy Partitioned Block Frequency-Domain Adaptive Filter (PBFDAF) Acoustic Echo Canceller for Windows WASAPI.
